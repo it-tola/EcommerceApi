@@ -1,36 +1,21 @@
-using System.Data;
-
 namespace CustomeResponse;
 
 public class ErrorResponse<T>
 {
-    private bool Success { get; set; }
-    private T Data { get; set; }
-    private string Message { get; set; }
-    private int StatusCode { get; set; }
-    private DateTime TimStamp { get; set; } = DateTime.UtcNow;
+    public bool Success { get; set; }
+    public T? Data { get; set; }
+    public string Message { get; set; } = string.Empty;
+    public int StatusCode { get; set; }
+    public DateTime TimeStamp { get; set; } = DateTime.UtcNow;
 
-    public static ErrorResponse<T> ErrorResponse(T Data, string Message, int StatusCode, bool Success, DateTime TimStamp)
+    public static ErrorResponse<T> Fail(string message, int statusCode, T? data = default)
     {
         return new ErrorResponse<T>
         {
-            Data = Data,
-            Message = Message,
-            StatusCode = StatusCode,
-            Success = Success,
-            TimStamp = DateTime.UtcNow
-
-        };
-    }
-
-    public static ErrorResponse<T> ErrorRespone(T Data, string Message, bool StatusCode, DateTime TimeStamp)
-    {
-        return new ErrorResponse<T>
-        {
-            Data = Data,
-            Message = Message,
-            StatusCode = StatusCode,
-            TimeStamp = DateTime.UtcNow
+            Success = false,
+            Data = data,
+            Message = message,
+            StatusCode = statusCode
         };
     }
 }

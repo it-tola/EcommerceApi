@@ -2,47 +2,32 @@ namespace CustomeResponse;
 
 public class MonoResponse<T>
 {
+    public bool Success { get; set; }
+    public string Message { get; set; } = string.Empty;
+    public T? Data { get; set; }
+    public int StatusCode { get; set; }
+    public DateTime TimeStamp { get; set; } = DateTime.UtcNow;
 
-    private bool Success { get; set; }
-    private string Message { get; set; }
-    private T Data { get; set; }
-    private int StatusCode { get; set; }
-    private DateTime TimeStamp { get; set; } = DateTime.UtcNow;
+    public static MonoResponse<T> ResponseSuccess(T data, string Message , int StatusCode)
+    {
+        return new MonoResponse<T>
+        {
+            Success = true,
+            Data = data,
+            Message = Message,
+            StatusCode = StatusCode
+        };
+    }
 
-
-    public static MonnoResponse<T> successrespone(T Data, string Message, int StatusCode)
+    public static MonoResponse<T> ResponseSuccess(T Data , string Message, DateTime TimeStamp, int StatusCode, bool Success)
     {
         return new MonoResponse<T>
         {
             Success = true,
             Message = Message,
-            Data = Data,
+            TimeStamp =TimeStamp,
             StatusCode = StatusCode,
-
+            Data = Data
         };
     }
-
-    public static MonoResponse<T> successResponse(T Data, int StatusCode, bool Success)
-    {
-        return new ManoResponse<T>
-        {
-
-            StatusCode = StatusCode,
-            Data = Data,
-            Success = Success
-        };
-    }
-
-    public static MonorRsponse<T> successResponse(T Data, int StatusCode, bool Success, string Message, Datetime DateTime)
-    {
-        return new Monorespone<T>
-        {
-            StatusCode = StatusCode,
-            Data = Data,
-            Success = Success,
-            Message = Message,
-            TimeStamp = DateTime.UtcNow
-        };
-    }
-
 }
